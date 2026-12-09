@@ -13,6 +13,8 @@ ENTRY = (
 # --- Gate checks (mirror the bounty gate: 1-280 chars, not blank) ---
 if len(ENTRY) < 1 or len(ENTRY) > 280:
     raise SystemExit(f"ENTRY must be 1-280 characters, got {len(ENTRY)}")
+if "\n" in ENTRY or "\r" in ENTRY:
+    raise SystemExit("ENTRY must be a single line (no newline characters)")
 if ENTRY.strip() == "":
     raise SystemExit("ENTRY must not be only whitespace")
 if ENTRY != ENTRY.strip():
